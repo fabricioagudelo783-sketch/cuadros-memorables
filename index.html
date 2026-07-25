@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuadros Memorables - Diseña con IA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Elements for Glassmorphism -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo-container">
+                <img src="Logo MEMORABLE.png" alt="Cuadros Memorables" class="logo" onerror="this.src='https://via.placeholder.com/150x50/111111/ffffff?text=CUADROS+MEMORABLES'">
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i class="fa-solid fa-wand-magic-sparkles"></i> <span>Editor IA</span></a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-image"></i> <span>Mis Diseños</span></a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-couch"></i> <span>Mockups</span></a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-cart-shopping"></i> <span>Carrito</span></a>
+            </nav>
+            
+            <div class="user-profile">
+                <div class="avatar">U</div>
+                <div class="user-info">
+                    <span class="user-name">Usuario Invitado</span>
+                    <span class="user-status">Plan Básico</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <header class="topbar glass-panel">
+                <div class="breadcrumbs">
+                    <span>Inicio</span> <i class="fa-solid fa-chevron-right"></i> <span class="current">Crear mi cuadro</span>
+                </div>
+                <div class="actions">
+                    <button class="btn btn-secondary"><i class="fa-solid fa-download"></i> Guardar Borrador</button>
+                    <button class="btn btn-primary"><i class="fa-solid fa-check"></i> Finalizar y Comprar</button>
+                </div>
+            </header>
+
+            <div class="editor-area">
+                <!-- Toolbar -->
+                <div class="toolbar glass-panel">
+                    <h3>Herramientas IA</h3>
+                    <div class="tool-grid">
+                        <button class="tool-btn" title="Mejorar calidad (Upscale)"><i class="fa-solid fa-arrow-up-right-dots"></i> Upscale</button>
+                        <button class="tool-btn" title="Restaurar antiguas"><i class="fa-solid fa-clock-rotate-left"></i> Restaurar</button>
+                        <button class="tool-btn" title="Recorte inteligente"><i class="fa-solid fa-scissors"></i> Quitar Fondo</button>
+                        <button class="tool-btn" title="Cambiar fondos"><i class="fa-solid fa-mountain-sun"></i> Fondo IA</button>
+                        <button class="tool-btn" title="Fotomontaje"><i class="fa-solid fa-people-group"></i> Unir Personas</button>
+                        <button class="tool-btn" title="Retoque facial"><i class="fa-solid fa-face-smile"></i> Retoque</button>
+                        <button class="tool-btn" title="Crear Collage"><i class="fa-solid fa-images"></i> Collage</button>
+                    </div>
+                    
+                    <div class="suggestions-box mt-4">
+                        <h4><i class="fa-solid fa-lightbulb text-warning"></i> Sugerencia IA</h4>
+                        <p>La iluminación de esta foto es baja. Te recomendamos aplicar "Mejorar calidad" y "Retoque" para resaltar los rostros antes de imprimir.</p>
+                        <button class="btn btn-sm btn-outline-primary mt-2">Aplicar sugerencias</button>
+                    </div>
+                </div>
+
+                <!-- Canvas -->
+                <div class="canvas-container glass-panel">
+                    <div class="upload-placeholder" id="uploadArea">
+                        <div class="upload-icon">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h2>Sube tu fotografía</h2>
+                        <p>Arrastra y suelta aquí o haz clic para buscar</p>
+                        <span class="formats">Soporta JPG, PNG, WEBP, HEIC</span>
+                        <input type="file" id="fileInput" hidden accept="image/*">
+                        <button class="btn btn-primary mt-3" onclick="document.getElementById('fileInput').click()">Explorar archivos</button>
+                    </div>
+                    <!-- The image preview will go here once uploaded -->
+                    <div class="image-preview hidden" id="imagePreview">
+                        <img src="" alt="Preview" id="previewImg">
+                        <div class="image-controls">
+                            <button class="icon-btn"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
+                            <button class="icon-btn"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
+                            <button class="icon-btn"><i class="fa-solid fa-rotate-left"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Properties Panel -->
+                <div class="properties-panel glass-panel">
+                    <h3>Detalles del Cuadro</h3>
+                    
+                    <div class="property-group">
+                        <label>Tamaño</label>
+                        <select class="custom-select">
+                            <option>Seleccionar tamaño...</option>
+                            <option>20x30 cm</option>
+                            <option>30x40 cm</option>
+                            <option>30x45 cm</option>
+                            <option>40x50 cm</option>
+                            <option>40x60 cm</option>
+                            <option>50x60 cm</option>
+                            <option>50x80 cm</option>
+                        </select>
+                    </div>
+
+                    <div class="production-notice" style="background: rgba(39, 155, 154, 0.1); border: 1px solid var(--primary); padding: 0.8rem; border-radius: 8px; font-size: 0.85rem; margin-bottom: 1.5rem; text-align: center;">
+                        <i class="fa-solid fa-truck-fast" style="color: var(--primary); margin-bottom: 0.5rem; font-size: 1.2rem;"></i>
+                        <p style="margin: 0; color: var(--text-main);"><strong>Tiempo de fabricación:</strong></p>
+                        <p style="margin: 0; color: var(--text-muted);">De 2 a 3 días hábiles está listo tu cuadro MDF 3mm.</p>
+                    </div>
+
+                    <!-- Order Tracking Mockup (Demonstration) -->
+                    <div class="tracking-mockup" style="margin-bottom: 1.5rem; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 8px; border: 1px solid var(--panel-border);">
+                        <h4 style="font-size: 0.85rem; margin-bottom: 1rem; color: var(--text-muted); text-align: center;">Simulador de Estado de Pedido</h4>
+                        <div style="display: flex; justify-content: space-between; position: relative;">
+                            <div style="position: absolute; top: 10px; left: 10px; right: 10px; height: 4px; background: var(--panel-border); z-index: 1;">
+                                <div style="width: 50%; height: 100%; background: var(--primary);"></div>
+                            </div>
+                            
+                            <div style="display: flex; flex-direction: column; align-items: center; z-index: 2;">
+                                <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.6rem;"><i class="fa-solid fa-check" style="color: var(--bg-dark);"></i></div>
+                                <span style="font-size: 0.65rem; margin-top: 5px; color: var(--text-main);">Pago</span>
+                            </div>
+                            
+                            <div style="display: flex; flex-direction: column; align-items: center; z-index: 2;">
+                                <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 10px var(--primary); display: flex; align-items: center; justify-content: center; font-size: 0.7rem;"><i class="fa-solid fa-hammer" style="color: var(--bg-dark);"></i></div>
+                                <span style="font-size: 0.65rem; margin-top: 5px; color: var(--primary); font-weight: bold;">Producción</span>
+                            </div>
+                            
+                            <div style="display: flex; flex-direction: column; align-items: center; z-index: 2;">
+                                <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--panel-bg); border: 2px solid var(--panel-border); display: flex; align-items: center; justify-content: center; font-size: 0.7rem;"></div>
+                                <span style="font-size: 0.65rem; margin-top: 5px; color: var(--text-muted);">Enviado</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="price-summary">
+                        <span>Total Estimado:</span>
+                        <h2 class="price">$0.00</h2>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
